@@ -15,9 +15,9 @@ class Employee extends Person {
     final String name;
 
     public Employee(String name, int age) {
+        super(age);
         if (age < 18 || age > 67)
             throw new IllegalArgumentException("Age must be between 18 and 67");
-        super(age); // super() is no longer required as the first statement in Java 25
         this.name = name;
     }
 }

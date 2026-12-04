@@ -4,6 +4,16 @@ import java.util.List;
 
 public class Find_Customer_Category_from_Transaction_List_which_is_present_in_Customer_List {
 
+    private static String categoryFor(double amount) {
+        if (amount > 50000) {
+            return "rich";
+        }
+        if (amount >= 20000) {
+            return "middle";
+        }
+        return "poor";
+    }
+
     //customer - id , name , List<Transactions>
     //transaction - id , type (debit/credit), amount
 
@@ -15,11 +25,7 @@ public class Find_Customer_Category_from_Transaction_List_which_is_present_in_Cu
         customers.forEach(c -> {
             double totalAmount = c.txns().stream().mapToDouble(Transaction::amount).sum();
 
-            String category = switch (totalAmount) {
-                case int n when n > 50000 -> "rich";
-                case int n when n >= 20000 -> "middle";
-                default -> "poor";
-            };
+            String category = categoryFor(totalAmount);
 
             System.out.println("Customer: " + c.name() + ", Total Amount: " + totalAmount + ", Category: " + category);
         });
@@ -30,11 +36,7 @@ public class Find_Customer_Category_from_Transaction_List_which_is_present_in_Cu
         customers.forEach(c -> {
             double totalAmount = c.txns().stream().mapToDouble(Transaction::amount).max().orElse(0.0);
 
-            String category = switch (totalAmount) {
-                case int n when n > 50000 -> "rich";
-                case int n when n >= 20000 -> "middle";
-                default -> "poor";
-            };
+            String category = categoryFor(totalAmount);
 
             System.out.println("Customer: " + c.name() + ", Total Amount: " + totalAmount + ", Category: " + category);
         });
@@ -44,11 +46,7 @@ public class Find_Customer_Category_from_Transaction_List_which_is_present_in_Cu
         customers.forEach(c -> {
             double totalAmount = c.txns().stream().filter(t -> t.type().equalsIgnoreCase("credit")).mapToDouble(Transaction::amount).sum();
 
-            String category = switch (totalAmount) {
-                case int n when n > 50000 -> "rich";
-                case int n when n >= 20000 -> "middle";
-                default -> "poor";
-            };
+            String category = categoryFor(totalAmount);
 
             System.out.println("Customer: " + c.name() + ", Total Amount: " + totalAmount + ", Category: " + category);
         });
