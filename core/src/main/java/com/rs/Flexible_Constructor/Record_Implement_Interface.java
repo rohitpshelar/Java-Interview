@@ -23,19 +23,11 @@ class Employee extends Person {
 }
  // ================================== OR ================================
 // Using Record (Java 16+)
-interface Person1 {
-     int age();
- }
 
-record Employee1 (String name, int age) implements Person1 {
-    public Employee1 {
-        if (age < 18 || age > 67)
-            throw new IllegalArgumentException("Age must be between 18 and 67");
-    }
-}
+
 
 class Record_Implement_Interface {
-    public static void main(String[] args) {
+    static void main() {
         Employee emp = new Employee("Rohit", 30);
         System.out.println("Name: " + emp.name + ", Age: " + emp.age);
     }
